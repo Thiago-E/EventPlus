@@ -22,6 +22,7 @@ CREATE TABLE Usuario(
 	Senha VARCHAR(60) NOT NULL,
 	IdTipoUsuario UNIQUEIDENTIFIER FOREIGN KEY REFERENCES TipoUsuario(IdTipoUsuario)
 );
+GO
 
 CREATE TABLE Instituição(
 	IdInstituição UNIQUEIDENTIFIER PRIMARY KEY DEFAULT ((NEWID())),
@@ -53,5 +54,8 @@ CREATE TABLE ComentarioEvento(
 	Descrição VARCHAR(200) NOT NULL,
 	DataComentarioEvento DATETIME NOT NULL,
 	IdUsuario UNIQUEIDENTIFIER FOREIGN KEY REFERENCES Usuario(IdUsuario),
-	IdEvento UNIQUEIDENTIFIER FOREIGN KEY REFERENCES Evento(IdEvento)
-);
+	IdEvento UNIQUEIDENTIFIER FOREIGN KEY REFERENCES Evento(IdEvento),
+	Exibir BIT NOT NULL
+	);
+
+	Select * from Usuario

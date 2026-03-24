@@ -23,6 +23,8 @@ public partial class ComentarioEvento
 
     public Guid? IdEvento { get; set; }
 
+    public bool Exibir { get; set; }
+
     [ForeignKey("IdEvento")]
     [InverseProperty("ComentarioEventos")]
     public virtual Evento? IdEventoNavigation { get; set; }
